@@ -1,69 +1,192 @@
 import Image from "next/image";
+import demoBackground from "@/assets/images/demo.jpg";
+import heroBackground from "@/assets/images/hero.jpg";
+import steamWishlist from "@/assets/images/steam-wishlist.png";
+import { ButtonLink } from "@/components/button-link";
+import { Gallery } from "@/components/gallery";
+import { ParallaxBackground } from "@/components/parallax-background";
+import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
+import { galleryImages } from "@/lib/gallery-images";
+import { links } from "@/lib/site";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+    <div id="top">
+      <SiteHeader />
+
+      <main>
+        {/* Welcome */}
+        <section className="parallax relative overflow-clip bg-mist text-white">
+          <ParallaxBackground src={heroBackground} alt="" preload />
+          <div className="relative mx-auto max-w-[820px] px-12 pt-[clamp(6.5rem,15.56vw,14rem)] pb-[clamp(7rem,15.5vw,13.9375rem)] lg:px-0 lg:text-center">
+            <h1 className="text-display-xl text-balance">Welcome to Dynabox Games</h1>
+            <p className="mt-4 text-2xl leading-[1.41] lg:mt-[34px] lg:text-[22px]">
+              Working on Archesis!
+            </p>
+            <p className="mt-4 text-lg leading-[1.75] lg:mt-[30px]">
+              A 2D metroidvania game where you can freeze time!
+            </p>
+            <div className="mt-4 flex flex-col items-start gap-5 lg:mt-[50px] lg:flex-row lg:justify-center">
+              <ButtonLink
+                href="#wishlist"
+                variant="plum"
+                className="w-[200px] text-lg lg:w-auto"
+              >
+                Wishlist on Steam
+              </ButtonLink>
+              <ButtonLink
+                href="#demo"
+                variant="plum-outline"
+                className="w-[200px] text-lg lg:w-auto"
+              >
+                Try the free demo
+              </ButtonLink>
+            </div>
+          </div>
+        </section>
+
+        {/* Trailer + about the game */}
+        <section
+          id="archesis"
+          className="flex flex-col bg-white px-3 pt-14 pb-14 lg:px-6 lg:pt-[100px] lg:pb-[116px]"
+        >
+          <div className="order-2 mx-auto mt-11 aspect-video w-full max-w-[940px] bg-black lg:order-1 lg:mt-0">
+            <iframe
+              src={`https://www.youtube-nocookie.com/embed/${links.trailerId}?rel=0`}
+              title="Archesis - Early Trailer"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+              className="size-full"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+          </div>
+          <div className="order-1 mx-auto max-w-[780px] px-3 text-center lg:order-2 lg:mt-[65px] lg:px-0">
+            <h2 className="text-display-md text-coral">Archesis</h2>
+            <p className="mt-3.5 text-lg leading-[1.75] lg:mt-[26px]">
+              Save the kingdom of Archesis in this unique 2D metroidvania game
+              where you can freeze time! Traverse a vast kingdom packed with
+              exciting encounters, unlock new abilities, and overcome its
+              various obstacles! Skillfully harness the power of time, as time
+              only moves when you move.
+            </p>
+          </div>
+        </section>
+
+        {/* Wishlist */}
+        <section
+          id="wishlist"
+          className="bg-ink px-3 pt-14 pb-14 text-white lg:px-6 lg:pt-[101px] lg:pb-[120px]"
+        >
+          <div className="mx-auto max-w-[940px]">
+            <h2 className="text-display-lg lg:text-center">
+              Wishlist Archesis now on Steam!
+            </h2>
+            <iframe
+              src={links.steamWidget}
+              title="Archesis on Steam"
+              loading="lazy"
+              className="mt-11 hidden h-[190px] w-full sm:block lg:mt-[69px]"
+            />
+            {/* Steam's widget needs more room than a phone has. */}
+            <ButtonLink
+              href={links.steam}
+              external
+              variant="coral"
+              className="mt-8 text-lg sm:hidden"
+            >
+              Wishlist on Steam
+            </ButtonLink>
+          </div>
+        </section>
+
+        <a
+          href={links.steam}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Add Archesis to your wishlist on Steam"
+          className="block bg-mist"
+        >
+          <Image
+            src={steamWishlist}
+            alt="The Archesis store page on Steam, with arrows pointing at the “Add to your wishlist” button"
+            sizes="100vw"
+            quality={90}
+            placeholder="blur"
+            className="aspect-[4/3] h-auto w-full object-cover md:aspect-auto md:h-[min(900px,62.5vw)]"
+          />
+        </a>
+
+        {/* Gallery */}
+        <section
+          id="gallery"
+          aria-label="Gallery"
+          className="bg-white py-9 lg:px-20 lg:py-20"
+        >
+          <Gallery images={galleryImages} />
+        </section>
+
+        {/* Demo */}
+        <section
+          id="demo"
+          className="parallax parallax-zoom relative overflow-clip bg-mist text-white"
+        >
+          <ParallaxBackground src={demoBackground} alt="Archesis Gameplay" />
+          <div className="relative mx-auto max-w-[780px] px-3 py-[clamp(5rem,19.3vw,17.375rem)] lg:px-0">
+            <div className="max-w-[520px]">
+              <h2 className="text-display-lg">Play the free demo</h2>
+              <p className="mt-3.5 text-xl leading-[1.67] lg:mt-[26px]">
+                Play the free demo now on itch.io!
+              </p>
+              <ButtonLink
+                href={links.itch}
+                external
+                variant="plum"
+                className="mt-4 text-[15px] lg:mt-[60px]"
+              >
+                Play
+              </ButtonLink>
+            </div>
+          </div>
+        </section>
+
+        {/* Social */}
+        <section
+          id="social"
+          className="bg-white px-3 pt-14 pb-14 lg:px-6 lg:pt-[100px] lg:pb-[100px]"
+        >
+          <div className="mx-auto max-w-[780px] lg:text-center">
+            <h2 className="text-display-md text-coral">
+              Follow us&nbsp;on social media
+            </h2>
+            <p className="mt-3.5 text-lg leading-[1.75] lg:mt-[26px]">
+              Follow Dynabox Games on social media! We post regular progress
+              updates and share important announcements.
+            </p>
+            <div className="mt-4 flex gap-5 lg:mt-[59px] lg:justify-center">
+              <ButtonLink
+                href={links.instagram}
+                external
+                variant="coral"
+                className="text-sm"
+              >
+                Instagram
+              </ButtonLink>
+              <ButtonLink
+                href={links.twitter}
+                external
+                variant="coral-outline"
+                className="text-sm"
+              >
+                Twitter
+              </ButtonLink>
+            </div>
+          </div>
+        </section>
       </main>
+
+      <SiteFooter />
     </div>
   );
 }

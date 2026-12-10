@@ -1,26 +1,175 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Headings on the original site use Avenir Heavy. It is a commercial typeface,
+ * so it is not bundled here: devices that ship with it (macOS, iOS) use their
+ * local copy, everything else falls back to Albert Sans (see layout.tsx).
+ */
+@font-face {
+  font-family: "Avenir Heavy Local";
+  src: local("Avenir Heavy"), local("Avenir-Heavy");
+  font-weight: 100 900;
+  font-display: swap;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink: #343444;
+  --color-plum: #513c44;
+  --color-coral: #ec6c4c;
+  --color-mist: #f0f0f0;
+
+  --font-sans: var(--font-raleway), ui-sans-serif, system-ui, sans-serif;
+  --font-display:
+    "Avenir Heavy Local", var(--font-albert-sans), ui-sans-serif, system-ui,
+    sans-serif;
+
+  /* Fluid display sizes: the max of each matches the original desktop site. */
+  --text-display-xl: clamp(2.4375rem, 6.11vw, 5.5rem);
+  --text-display-xl--line-height: 1.2;
+  --text-display-lg: clamp(2.125rem, 5vw, 4.5rem);
+  --text-display-lg--line-height: 1.25;
+  --text-display-md: clamp(2rem, 3.47vw, 3.125rem);
+  --text-display-md--line-height: 1.34;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Stop the page scrolling behind the mobile menu and the lightbox. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  body {
+    background: #fff;
+    color: var(--color-plum);
+    font-family: var(--font-sans);
+    font-variant-numeric: lining-nums;
+  }
+
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-coral);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/*
+ * Scroll effects on section backgrounds, matching the original site. Pure CSS
+ * (scroll-driven animations): browsers without support, small screens and
+ * reduced-motion users simply get a static cover image.
+ *
+ * Parallax: the image is one viewport tall and scrolls at 20% of page speed,
+ * lining up with the viewport exactly when the section reaches the top. The
+ * offset needed is -0.8 * (section's distance from the viewport top), split
+ * over two nested layers so each can use a unit CSS can express: the outer
+ * one moves by 80% of the section height, the inner one by 80vh.
+ *
+ * Zoom (`parallax-zoom` on the section): the same, plus the image is pushed
+ * towards the viewer in 3D so it grows from 1x to ~1.67x, and drifts up a
+ * little as it does.
+ */
+.parallax-outer,
+.parallax-inner,
+.parallax-image {
+  position: absolute;
+  inset: 0;
+}
+
+@supports (animation-timeline: view()) {
+  @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+    .parallax {
+      view-timeline: --parallax block;
+    }
+
+    .parallax-outer,
+    .parallax-inner,
+    .parallax-zoom .parallax-image {
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --parallax;
+      animation-range: cover;
+      will-change: transform;
+    }
+
+    .parallax-outer {
+      animation-name: parallax-outer;
+    }
+
+    .parallax-inner {
+      bottom: auto;
+      height: max(100vh, 100%);
+      animation-name: parallax-inner;
+    }
+
+    .parallax-zoom .parallax-inner {
+      perspective: 100px;
+      animation-name: parallax-inner-drift;
+    }
+
+    .parallax-zoom .parallax-image {
+      /* Slight overscan so the upward drift never exposes an edge. */
+      inset: -1%;
+      animation-name: parallax-zoom;
+      animation-timing-function: cubic-bezier(0.12, 0, 0.39, 0);
+    }
+  }
+}
+
+@keyframes parallax-outer {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(80%);
+  }
+}
+
+@keyframes parallax-inner {
+  from {
+    transform: translateY(-80vh);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes parallax-inner-drift {
+  from {
+    transform: translateY(-80vh);
+  }
+  to {
+    transform: translateY(-13.33vh);
+  }
+}
+
+@keyframes parallax-zoom {
+  from {
+    transform: translateZ(0);
+  }
+  to {
+    transform: translateZ(40px);
+  }
+}
+
+/* Hide the gallery scrollbar; arrows, swipe and keyboard still scroll it. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
