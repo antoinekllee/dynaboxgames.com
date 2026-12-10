@@ -1,45 +1,59 @@
 import Image from "next/image";
+import { FaSteam } from "react-icons/fa";
 import logo from "@/assets/images/logo.png";
-import { navItems, site } from "@/lib/site";
+import { links, navItems, site } from "@/lib/site";
+import { ButtonLink } from "./button-link";
+import { DesktopNav } from "./desktop-nav";
+import { HeaderShell } from "./header-shell";
 import { MobileNav } from "./mobile-nav";
 import { SocialLinks } from "./social-links";
 
 export function SiteHeader() {
   return (
-    <header className="relative flex h-20 items-center justify-center bg-ink px-5 text-white lg:h-[120px] lg:justify-between lg:px-20 lg:pt-2.5">
-      <a href="#top" aria-label={`${site.name} home`} className="block">
-        <Image
-          src={logo}
-          alt={site.name}
-          preload
-          sizes="(min-width: 64rem) 242px, 150px"
-          className="h-auto w-[150px] lg:w-[242px]"
-        />
-      </a>
+    <HeaderShell>
+      <div className="pointer-events-auto flex h-16 items-center justify-between bg-ink px-gutter text-white transition-[height,box-shadow] duration-500 ease-soft group-data-[scrolled=true]/header:shadow-[0_10px_30px_-12px_rgb(0_0_0/0.5)] lg:h-[120px] lg:group-data-[scrolled=true]/header:h-[76px]">
+        <a href="#top" aria-label={`${site.name} home`} className="block">
+          <Image
+            src={logo}
+            alt={site.name}
+            preload
+            sizes="(min-width: 80rem) 242px, (min-width: 64rem) 210px, 150px"
+            className="h-auto w-[150px] transition-[width] duration-500 ease-soft lg:w-[210px] lg:group-data-[scrolled=true]/header:w-[170px] xl:w-[242px]"
+          />
+        </a>
 
-      <div className="hidden items-center lg:flex">
-        <nav aria-label="Site">
-          <ul className="flex text-sm leading-[30px]">
-            {navItems.map((item) => (
-              <li key={item.label}>
-                <a
-                  href={item.href}
-                  className="block px-2.5 transition-colors duration-[400ms] hover:text-coral"
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <SocialLinks className="ml-[15px] gap-2.5" />
-      </div>
+        <div className="hidden items-center gap-5 lg:flex">
+          <DesktopNav items={navItems} />
+          <SocialLinks />
+          <ButtonLink href={links.steam} external variant="coral" size="sm">
+            <FaSteam aria-hidden className="size-4" />
+            Wishlist
+          </ButtonLink>
+        </div>
 
-      <div className="absolute top-1/2 right-4 -translate-y-1/2">
         <MobileNav items={navItems}>
-          <SocialLinks className="gap-6" iconClassName="size-6" />
+          <div className="flex flex-col items-center gap-3">
+            <ButtonLink
+              href={links.steam}
+              external
+              variant="coral"
+              className="w-60"
+            >
+              <FaSteam aria-hidden className="size-5" />
+              Wishlist on Steam
+            </ButtonLink>
+            <ButtonLink
+              href={links.itch}
+              external
+              variant="glass"
+              className="w-60"
+            >
+              Play the free demo
+            </ButtonLink>
+          </div>
+          <SocialLinks className="gap-3" iconClassName="size-6" />
         </MobileNav>
       </div>
-    </header>
+    </HeaderShell>
   );
 }

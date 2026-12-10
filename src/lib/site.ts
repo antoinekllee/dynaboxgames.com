@@ -11,16 +11,26 @@ export const links = {
   steam: "https://store.steampowered.com/app/2369930/Archesis/",
   steamWidget: "https://store.steampowered.com/widget/2369930/",
   itch: "https://dynabox-games.itch.io/archesis",
-  trailerId: "JJNQbAqPwI0",
   instagram: "https://www.instagram.com/dynaboxgames/",
   twitter: "https://twitter.com/DynaboxGames",
   facebook: "https://www.facebook.com/dynaboxgames",
 } as const;
 
+export const trailer = {
+  youtubeId: "JJNQbAqPwI0",
+  title: "Archesis - Early Trailer",
+} as const;
+
+/**
+ * Header and footer navigation, in page order. Each `href` is also the value
+ * sections put in `data-nav` so the header can highlight where you are.
+ */
 export const navItems = [
   { label: "Home", href: "#top" },
   { label: "Archesis", href: "#archesis" },
   { label: "Wishlist", href: "#wishlist" },
-  { label: "Demo", href: "#demo" },
   { label: "Gallery", href: "#gallery" },
+  { label: "Demo", href: "#demo" },
 ] as const;
+
+export type NavItem = (typeof navItems)[number];

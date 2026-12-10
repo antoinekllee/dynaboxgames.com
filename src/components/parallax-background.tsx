@@ -3,7 +3,8 @@ import Image, { type StaticImageData } from "next/image";
 type ParallaxBackgroundProps = {
   src: StaticImageData;
   alt: string;
-  preload?: boolean;
+  /** Preload the image and ease it in on page load. Use for the hero only. */
+  hero?: boolean;
 };
 
 /**
@@ -14,7 +15,7 @@ type ParallaxBackgroundProps = {
 export function ParallaxBackground({
   src,
   alt,
-  preload = false,
+  hero = false,
 }: ParallaxBackgroundProps) {
   return (
     <div className="parallax-outer">
@@ -27,9 +28,9 @@ export function ParallaxBackground({
             sizes="100vw"
             quality={90}
             placeholder="blur"
-            preload={preload}
-            fetchPriority={preload ? "high" : undefined}
-            className="object-cover"
+            preload={hero}
+            fetchPriority={hero ? "high" : undefined}
+            className={`object-cover ${hero ? "animate-settle" : ""}`}
           />
         </div>
       </div>

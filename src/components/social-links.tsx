@@ -25,7 +25,7 @@ export function SocialLinks({
             target="_blank"
             rel="noopener noreferrer"
             aria-label={label}
-            className="block transition-opacity duration-300 hover:opacity-70"
+            className="flex size-9 items-center justify-center transition-[color,translate] duration-300 hover:-translate-y-0.5 hover:text-coral"
           >
             <Icon aria-hidden className={iconClassName} />
           </a>

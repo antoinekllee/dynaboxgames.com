@@ -19,10 +19,13 @@ npm run build   # production build
 
 | Path                        | What                                              |
 | --------------------------- | ------------------------------------------------- |
-| `src/app/page.tsx`          | The page: every section, top to bottom            |
+| `src/app/page.tsx`          | The page: which sections appear, in what order    |
+| `src/components/sections/`  | One file per section (hero, about, features, ...) |
+| `src/components/`           | Header, footer, gallery, trailer and other pieces |
 | `src/app/layout.tsx`        | Fonts and SEO metadata                            |
-| `src/app/globals.css`       | Colours, type scale, background scroll effects    |
+| `src/app/globals.css`       | Colours, type scale, animations, scroll effects   |
 | `src/lib/site.ts`           | Site name, description, links and nav items       |
+| `src/lib/features.ts`       | "Game features" copy (taken from the Steam page)  |
 | `src/lib/gallery-images.ts` | Gallery screenshots, in display order             |
 | `src/assets/images/`        | Original full-resolution artwork and screenshots  |
 | `src/app/icon.png` etc.     | Favicon, Apple touch icon and social share image  |
